@@ -16,23 +16,23 @@ considered as offsets in octets from the start of the corresponding Window.
 
 For example for PCI, in the virtio_pci_common_cfg structure these fields are affected:
 
-    le64 **queue_desc**;
-    le64 **queue_avail**;
-    le64 **queue_used**;
+    le64 queue_desc;
+    le64 queue_avail;
+    le64 queue_used;
 
 For MMIO instead these MMIO Device layout fields are affected:
 
-  **QueueDescLow, QueueDescHigh**
-  **QueueAvailLow, QueueAvailHigh**
-  **QueueUsedLow, QueueUsedHigh**
+    QueueDescLow, QueueDescHigh
+    QueueAvailLow, QueueAvailHigh
+    QueueUsedLow, QueueUsedHigh
 
 For PCI a new virtio_pci_cap of cfg type V**IRTIO_PCI_CAP_WINDOW_CFG** is defined.
 
 It contains the following fields:
 
-struct virtio_pci_window_cap {
-   struct virtio_pci_cap cap;
-}
+    struct virtio_pci_window_cap {
+       struct virtio_pci_cap cap;
+    }
 
 This configuration structure is used to identify the existing Windows, their WindowIDs,
 ranges and flags. The WindowID is read from the **cap.bar** field. The Window starting physical
@@ -61,8 +61,8 @@ It uses two Windows, one for data which is read-only for the driver (**read Wind
 separate one for data which is read-write for the driver (**write Window**).
 
 In the Descriptor Table of each virtqueue, the field
-   le64 **addr**;
-is added to the **Queue Data **address of the corresponding Window to obtain the physical guest address of a buffer.
+    le64 addr;
+is added to the **Queue Data** address of the corresponding Window to obtain the physical guest address of a buffer.
 A value of **length** in a descriptor which exceeds the Queue Data area is invalid, and its use
 will cause undefined behavior.
 
@@ -88,13 +88,13 @@ control of the peers (with some hypervisor involvement during initialization).
 Possibly VIRTIO_F_MULTICAST (NOT clear yet left out for now)
 
 5.7.4 Device configuration layout
-struct virtio_peer_config {
-   le64 **queue_data_offset**;
-   le32 **queue_data_size**;
-   u8 **queue_flags**; /* read-only flags*/
-   u8 **queue_window_idr**; /* read-only */
-   u8 **queue_window_idw**; /* read-only */
-}
+    struct virtio_peer_config {
+        le64 queue_data_offset;
+        le32 queue_data_size;
+        u8 queue_flags; /* read-only flags*/
+        u8 queue_window_idr; /* read-only */
+        u8 queue_window_idw; /* read-only */
+    }
 
 The fields above are queue-specific, and are thus selected by writing to the queue selector
 field in the common configuration structure.
