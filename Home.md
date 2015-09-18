@@ -6,7 +6,7 @@
 
 The **Virtio Peer** shared memory communication device (**virtio-peer**) is a virtual device which
 allows high performance low latency guest to guest communication. It uses a new queue
-extension feature tentatively called **VIRTIO_F_WINDOW ** which indicates that descriptor
+extension feature tentatively called **VIRTIO_F_WINDOW** which indicates that descriptor
 tables, available and used rings and Queue Data reside in physical memory ranges called
 **Windows**, each identified with an unique identifier called **WindowID**.
 
