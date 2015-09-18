@@ -16,9 +16,9 @@ considered as offsets in octets from the start of the corresponding Window.
 
 For example for PCI, in the virtio_pci_common_cfg structure these fields are affected:
 
-  le64 **queue_desc**;
-  le64 **queue_avail**;
-  le64 **queue_used**;
+    le64 **queue_desc**;
+    le64 **queue_avail**;
+    le64 **queue_used**;
 
 For MMIO instead these MMIO Device layout fields are affected:
 
