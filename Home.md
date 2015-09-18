@@ -1,4 +1,6 @@
-# Peer shared memory communication device (virtio-peer) GENERAL OVERVIEW:
+# Peer shared memory communication device (virtio-peer)
+
+## General Overview
 
 (look at the PDF for some clarifying pictures):
 
