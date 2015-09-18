@@ -2,7 +2,7 @@
 
 ## General Overview
 
-(look at the PDF for some clarifying pictures):
+(I recommend looking at the PDF for some clarifying pictures):
 
 [virtio-peer-0.1.pdf](virtio-peer-0.1.pdf)
 
