@@ -90,6 +90,7 @@ control of the peers (with some hypervisor involvement during initialization).
 Possibly VIRTIO_F_MULTICAST (NOT clear yet left out for now)
 
 5.7.4 Device configuration layout
+
     struct virtio_peer_config {
         le64 queue_data_offset;
         le32 queue_data_size;
