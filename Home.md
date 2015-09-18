@@ -15,15 +15,16 @@ and configuration, the Physical Guest Addresses in the queue configuration field
 considered as offsets in octets from the start of the corresponding Window.
 
 For example for PCI, in the virtio_pci_common_cfg structure these fields are affected:
-le64 **queue_desc**;
-le64 **queue_avail**;
-le64 **queue_used**;
+
+  le64 **queue_desc**;
+  le64 **queue_avail**;
+  le64 **queue_used**;
 
 For MMIO instead these MMIO Device layout fields are affected:
 
-**QueueDescLow, QueueDescHigh**
-**QueueAvailLow, QueueAvailHigh**
-**QueueUsedLow, QueueUsedHigh**
+  **QueueDescLow, QueueDescHigh**
+  **QueueAvailLow, QueueAvailHigh**
+  **QueueUsedLow, QueueUsedHigh**
 
 For PCI a new virtio_pci_cap of cfg type V**IRTIO_PCI_CAP_WINDOW_CFG** is defined.
 
